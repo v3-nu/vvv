@@ -63,9 +63,22 @@ release:
 #     - clysec/vvv:latest
 #     - ghcr.io/clysec/vvv:{{ .Tag }}
 #     - ghcr.io/clysec/vvv:latest
+signs:
+  - id: win-sign
+    cmd: ossign
+    output: true
+    artifacts: "binary"
+    signature: "${artifact}"
+    args:
+      - "-o"
+      - ${artifact}
+      - "-t"
+      - "pecoff"
+      - ${artifact}
 
 uploads:
   - name: "debpkg"
+    skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
     exts:
       - deb
@@ -74,6 +87,7 @@ uploads:
     target: https://git.cloudyne.io/api/packages/linux/debian/pool/all/main/upload
     custom_artifact_name: true
   - name: "apkpkg"
+    skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
     exts:
       - apk
@@ -82,6 +96,7 @@ uploads:
     target: https://git.cloudyne.io/api/packages/linux/alpine/all/repository
     custom_artifact_name: true
   - name: "rpmpkg"
+    skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
     exts:
       - rpm
