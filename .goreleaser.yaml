@@ -86,7 +86,7 @@ uploads:
     target: https://deb.pkg.lv/upload?dist=all&component=main
     custom_artifact_name: true
     custom_headers:
-      Authorization: "Bearer {{ .Env.TRUSTED_TOKEN }}"
+      Authorization: "Bearer {{ .Env.REDSKAP_TOKEN }}"
   - name: "apkpkg"
     skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
@@ -96,7 +96,7 @@ uploads:
     target: https://alpine.pkg.lv/upload?repo=all
     custom_artifact_name: true
     custom_headers:
-      Authorization: "Bearer {{ .Env.TRUSTED_TOKEN }}"
+      Authorization: "Bearer {{ .Env.REDSKAP_TOKEN }}"
   - name: "rpmpkg"
     skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
@@ -106,4 +106,4 @@ uploads:
     target: https://rpm.pkg.lv/upload?repo=all
     custom_artifact_name: true
     custom_headers:
-      Authorization: "Bearer {{ .Env.TRUSTED_TOKEN }}"
+      Authorization: "Bearer {{ .Env.REDSKAP_TOKEN }}"
