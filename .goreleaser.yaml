@@ -1,18 +1,33 @@
 version: 2
 
 builds:
-  - env:
+  - id: vvv
+    env:
       - CGO_ENABLED=0
     goos:
       - linux
-      - windows
       - darwin
     goarch:
       - amd64
       - arm64
 
+  # Windows is a separate build so its binaries can be signed in place (post hook)
+  # before they are archived. Requires ossign and its config (see the workflow).
+  - id: vvv-windows
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    hooks:
+      post:
+        - cmd: ossign -t pecoff {{ .Path }}
+          output: true
+
 archives:
-  - format: tar.gz
+  - formats: [tar.gz]
     name_template: >-
       {{ .ProjectName }}_
       {{- title .Os }}_
@@ -23,7 +38,7 @@ archives:
     # use zip for windows archives
     format_overrides:
       - goos: windows
-        format: zip
+        formats: [zip]
 
 changelog:
   sort: asc
@@ -63,19 +78,6 @@ release:
 #     - clysec/vvv:latest
 #     - ghcr.io/clysec/vvv:{{ .Tag }}
 #     - ghcr.io/clysec/vvv:latest
-signs:
-  - id: win-sign
-    cmd: ossign
-    output: true
-    artifacts: "binary"
-    signature: "${artifact}"
-    args:
-      - "-o"
-      - ${artifact}
-      - "-t"
-      - "pecoff"
-      - ${artifact}
-
 uploads:
   - name: "debpkg"
     skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
