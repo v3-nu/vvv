@@ -239,14 +239,11 @@ func (c *Config) SetConfigValue(group string, key string, value string) error {
 		keyField.SetString(typetools.EnsureString(value))
 	case reflect.Bool:
 		keyField.SetBool(typetools.EnsureBool(value))
-	case reflect.Float32:
-	case reflect.Float64:
+	case reflect.Float32, reflect.Float64:
 		keyField.SetFloat(typetools.EnsureFloat64(value))
-	case reflect.Int:
-	case reflect.Int64:
+	case reflect.Int, reflect.Int64:
 		keyField.SetInt(typetools.EnsureInt64(value))
-	case reflect.Uint32:
-	case reflect.Uint64:
+	case reflect.Uint32, reflect.Uint64:
 		keyField.SetUint(typetools.EnsureUint64(value))
 	default:
 		keyField.Set(reflect.ValueOf(value))

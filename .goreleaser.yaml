@@ -83,24 +83,27 @@ uploads:
     exts:
       - deb
     mode: archive
-    username: "debian_upload"
-    target: https://git.cloudyne.io/api/packages/linux/debian/pool/all/main/upload
+    target: https://deb.pkg.lv/upload?dist=all&component=main
     custom_artifact_name: true
+    custom_headers:
+      Authorization: "Bearer {{ .Env.TRUSTED_TOKEN }}"
   - name: "apkpkg"
     skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
     exts:
       - apk
     mode: archive
-    username: "debian_upload"
-    target: https://git.cloudyne.io/api/packages/linux/alpine/all/repository
+    target: https://alpine.pkg.lv/upload?repo=all
     custom_artifact_name: true
+    custom_headers:
+      Authorization: "Bearer {{ .Env.TRUSTED_TOKEN }}"
   - name: "rpmpkg"
     skip: "{{ ne (envOrDefault \"SKIP_PACKAGES\" \"\") \"\" }}"
     method: "PUT"
     exts:
       - rpm
     mode: archive
-    username: "debian_upload"
-    target: https://git.cloudyne.io/api/packages/linux/rpm/upload
+    target: https://rpm.pkg.lv/upload?repo=all
     custom_artifact_name: true
+    custom_headers:
+      Authorization: "Bearer {{ .Env.TRUSTED_TOKEN }}"

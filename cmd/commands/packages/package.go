@@ -121,7 +121,7 @@ func AddAllCommands(cmd *cobra.Command) {
 		},
 		{
 			Use:     "info",
-			Aliases: []string{"show", "i"},
+			Aliases: []string{"show"},
 			Short:   "Get info about packages",
 			Run:     RunCommand("info"),
 		},

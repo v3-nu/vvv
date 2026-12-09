@@ -79,9 +79,13 @@ func UploadPastebin(cmd *cobra.Command) {
 				conn, err := net.Dial("tcp", serverFlag)
 				if err != nil {
 					fmt.Println("Error connecting to termbin: ", err)
+					return
 				}
 
-				io.Copy(conn, os.Stdin)
+				conn.Write(content)
+				if tc, ok := conn.(*net.TCPConn); ok {
+					tc.CloseWrite()
+				}
 
 				data, err := io.ReadAll(conn)
 				if err != nil {

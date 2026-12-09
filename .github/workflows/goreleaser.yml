@@ -7,41 +7,41 @@ on:
 
 jobs:
   build:
-    permissions: write-all
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Install go
-      uses: actions/setup-go@v2
+      uses: actions/setup-go@v5
       with:
-        go-version: 1.23.0
+        go-version-file: go.mod
       id: go
-
-    #- name: Docker login
-    #  uses: docker/login-action@v3
-    #  with:
-    #    username: ${{ secrets.DOCKERHUB_USERNAME }}
-    #    password: ${{ secrets.DOCKERHUB_PASSWORD }}
     
-    #- name: Login to ghcr
-    #  uses: docker/login-action@v3
-    #  with:
-    #    registry: ghcr.io
-    #    username: ${{ github.actor }}
-    #   password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Install ossign CLI
+      uses: ossign/ossign@main
+      with:
+        installOnly: true
+        trustedSigning: true
+        trustedSigningKey: evcode
+    
+    - name: Fetch redskap token
+      uses: scheiblingco/redskap-actions/get-token@main
+      id: redskap
+      with:
+        instance: "https://pkg.lv"
 
     - name: Goreleaser
-      uses: goreleaser/goreleaser-action@v2
+      uses: goreleaser/goreleaser-action@v6
       with:
-        version: ${{ github.event.release.tag.name }}
+        version: "~> v2"
         args: release
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        UPLOAD_DEBPKG_SECRET: ${{ secrets.UPLOAD_DEBPKG_SECRET }}
-        UPLOAD_APKPKG_SECRET: ${{ secrets.UPLOAD_DEBPKG_SECRET }}
-        UPLOAD_RPMPKG_SECRET: ${{ secrets.UPLOAD_DEBPKG_SECRET }}
-        UPLOAD_DEBPKG_USER: ${{ secrets.UPLOAD_DEBPKG_USER }}
+        REDSKAP_TOKEN: ${{ steps.redskap.outputs.token }}
     
     - name: Upload artifacts
       uses: actions/upload-artifact@v4

@@ -52,11 +52,12 @@ func PfxToPem(cmd *cobra.Command) {
 				nodes = "-nodes"
 			}
 
-			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nocerts %s -passin pass:%s -passout pass:%s`, path, newFilepath+".key", nodes, password, password)
-			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" %s -passin pass:%s -passout pass:%s`, path, newFilepath+".combined.pem", nodes, password, password)
-			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nokeys -clcerts -passin pass:%s`, path, newFilepath+".crt", password)
-			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nokeys -cacerts -passin pass:%s`, path, newFilepath+".ca.crt", password)
-			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nokeys -passin pass:%s`, path, newFilepath+".fullchain.pem", password)
+			os.Setenv("VVV_PFX_PASS", string(password))
+			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nocerts %s -passin env:VVV_PFX_PASS -passout env:VVV_PFX_PASS`, path, newFilepath+".key", nodes)
+			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" %s -passin env:VVV_PFX_PASS -passout env:VVV_PFX_PASS`, path, newFilepath+".combined.pem", nodes)
+			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nokeys -clcerts -passin env:VVV_PFX_PASS`, path, newFilepath+".crt")
+			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nokeys -cacerts -passin env:VVV_PFX_PASS`, path, newFilepath+".ca.crt")
+			utils.RunBash(`openssl pkcs12 -in "%s" -out "%s" -nokeys -passin env:VVV_PFX_PASS`, path, newFilepath+".fullchain.pem")
 		},
 	}
 

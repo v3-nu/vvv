@@ -12,6 +12,7 @@ import (
 	"github.com/v3-nu/vvv/cmd/commands/install"
 	"github.com/v3-nu/vvv/cmd/commands/kubectl"
 	"github.com/v3-nu/vvv/cmd/commands/packages"
+	"github.com/v3-nu/vvv/cmd/commands/ports"
 	"github.com/v3-nu/vvv/cmd/commands/secenv"
 	"github.com/v3-nu/vvv/cmd/commands/test"
 	"github.com/v3-nu/vvv/cmd/commands/txt"
@@ -27,6 +28,7 @@ var registerGroups = []utils.CommandGroup{
 	install.ExportCommands,
 	uploads.ExportCommands,
 	packages.ExportCommands,
+	ports.ExportCommands,
 	config.ExportCommands,
 	alias.ExportCommands,
 	crypto.ExportCommands,
@@ -47,6 +49,7 @@ func Execute() {
 	cfg, err := config.LoadConfig()
 	if err != nil {
 		log.Printf("Failed to load config: %v", err)
+		cfg = &config.Config{Aliases: map[string]string{}}
 	}
 
 	ctx := context.WithValue(context.TODO(), config.ConfigKey("config"), cfg)

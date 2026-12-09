@@ -85,7 +85,10 @@ func RunBash(command string, args ...any) {
 	err := cx.Run()
 	if err != nil {
 		fmt.Println("Error running bash:", err)
-		os.Exit(cx.ProcessState.ExitCode())
+		if cx.ProcessState != nil {
+			os.Exit(cx.ProcessState.ExitCode())
+		}
+		os.Exit(1)
 	}
 }
 

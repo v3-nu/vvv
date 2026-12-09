@@ -40,20 +40,22 @@ func InstallGo(cmd *cobra.Command) {
 				}
 
 				if runtime.GOOS == "linux" {
-					bashrc, err := os.ReadFile("~/.bashrc")
+					home, _ := os.UserHomeDir()
+					bashrcPath := home + "/.bashrc"
+					bashrc, err := os.ReadFile(bashrcPath)
 					if err != nil {
 						fmt.Println("Error reading .bashrc:", err)
 						os.Exit(1)
 					}
 
 					if !strings.Contains(string(bashrc), "/usr/local/go/bin") {
-						bashrc, err := os.OpenFile("~/.bashrc", os.O_RDWR, 0o644)
+						bashrc, err := os.OpenFile(bashrcPath, os.O_APPEND|os.O_WRONLY, 0o644)
 						if err != nil {
 							fmt.Println("Error opening .bashrc:", err)
 							os.Exit(1)
 						}
 
-						bashrc.WriteString("export PATH=$PATH:/usr/local/go/bin")
+						bashrc.WriteString("\nexport PATH=$PATH:/usr/local/go/bin\n")
 						bashrc.Close()
 					}
 				}

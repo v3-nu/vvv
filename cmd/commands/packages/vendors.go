@@ -2,13 +2,13 @@ package packages
 
 import (
 	"bytes"
-	"html/template"
 	"log"
 	"os"
 	"os/exec"
 	"regexp"
 	"runtime"
 	"strings"
+	"text/template"
 )
 
 type Vendor struct {
